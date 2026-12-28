@@ -28,7 +28,7 @@ def write(name, rows):
         out = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
         out.writeheader()
         for row in rows:
-            out.writerow({k: f"{v:.4f}" if isinstance(v, float) else v for k, v in row.items()})
+            out.writerow({k: f"{v:.6f}" if isinstance(v, float) else v for k, v in row.items()})
     print(f"results/{name}: {len(rows)} rows")
 
 

@@ -48,8 +48,8 @@ def main():
     with open(ROOT / "results" / "independent_check.csv", "w", newline="") as f:
         out = csv.writer(f, lineterminator="\n")
         out.writerow(["collection", "method", "documents_counted", "documents_already_seen", "seen_document_rate"])
-        out.writerow(["/".join(NAME), "main analysis", *expected, f"{expected[1] / expected[0]:.4f}"])
-        out.writerow(["/".join(NAME), "SQL", counted, seen, f"{seen / counted:.4f}"])
+        out.writerow(["/".join(NAME), "main analysis", *expected, f"{expected[1] / expected[0]:.6f}"])
+        out.writerow(["/".join(NAME), "SQL", counted, seen, f"{seen / counted:.6f}"])
     print("independent check:", "match" if match else "MISMATCH", (counted, seen), expected)
     sys.exit(0 if match else 1)
 

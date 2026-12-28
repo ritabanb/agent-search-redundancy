@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this analysis, please cite it and the ASQ paper, which is the source of the data."
+title: "When AI agents search again, how much is new?"
+type: software
+authors:
+  - family-names: Bhattacharya
+    given-names: Ritaban
+license: MIT
+references:
+  - type: article
+    title: "How AI agents search"
+    authors:
+      - family-names: Pezzuti
+        given-names: Francesca
+      - family-names: Frieder
+        given-names: Ophir
+      - family-names: Silvestri
+        given-names: Fabrizio
+      - family-names: MacAvaney
+        given-names: Sean
+      - family-names: Tonellotto
+        given-names: Nicola
+    journal: "PLOS ONE"
+    year: 2026
+    volume: 21
+    issue: 10
+    start: "e0360157"
+    doi: "10.1371/journal.pone.0360157"

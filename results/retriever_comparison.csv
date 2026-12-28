@@ -1,21 +1,21 @@
 change,query_set,family,model,from,to,sessions_from,sessions_to,repeated_query_rate_from,repeated_query_rate_to,repeated_query_rate_change,seen_document_rate_from,seen_document_rate_to,seen_document_rate_change,zero_new_document_rate_from,zero_new_document_rate_to,zero_new_document_rate_change
-re-ranking added,hotpotqa-test,gpt_oss,gpt-oss-20b,BM25_k10,BM25_k100_electra_k10,6448,6419,0.0366,0.0317,-0.0050,0.5665,0.4509,-0.1156,0.2598,0.1009,-0.1589
-re-ranking added,hotpotqa-test,search_r1,Qwen-7B,BM25_k10,BM25_k100_electra_k10,7359,7351,0.1222,0.0829,-0.0392,0.3485,0.2564,-0.0921,0.1162,0.0107,-0.1055
-re-ranking added,hotpotqa-test,Autorefine,Qwen-3B,BM25_k3,BM25_k100_electra_k3,4624,4635,0.1149,0.1198,0.0049,0.2363,0.2283,-0.0080,0.0797,0.0497,-0.0300
-re-ranking added,hotpotqa-test,gpt_oss,gpt-oss-20b,BM25_k3,BM25_k100_electra_k3,6460,6416,0.0436,0.0334,-0.0103,0.5976,0.5011,-0.0965,0.4106,0.2699,-0.1407
-re-ranking added,hotpotqa-test,search_r1,Qwen-14B,BM25_k3,BM25_k100_electra_k3,976,6895,0.1213,0.1035,-0.0178,0.4202,0.3047,-0.1155,0.2539,0.1001,-0.1539
-re-ranking added,hotpotqa-test,search_r1,Qwen-3B,BM25_k3,BM25_k100_electra_k3,221,228,0.3175,0.1324,-0.1851,0.2093,0.2260,0.0167,0.0233,0.0508,0.0276
-re-ranking added,hotpotqa-test,search_r1,Qwen-7B,BM25_k3,BM25_k100_electra_k3,7350,7351,0.1270,0.0642,-0.0627,0.3841,0.2956,-0.0884,0.2062,0.0799,-0.1264
-re-ranking added,hotpotqa-test,gpt_oss,gpt-oss-20b,BM25_k5,BM25_k100_electra_k5,6449,6421,0.0403,0.0368,-0.0035,0.5966,0.4706,-0.1260,0.3552,0.1785,-0.1767
-re-ranking added,hotpotqa-test,search_r1,Qwen-7B,BM25_k5,BM25_k100_electra_k5,7355,7347,0.1191,0.0758,-0.0433,0.3766,0.2875,-0.0891,0.1618,0.0392,-0.1227
-re-ranking added,msmarco-dev,Autorefine,Qwen-3B,BM25_k3,BM25_k100_electra_k3,49364,49548,0.1853,0.1982,0.0128,0.5066,0.4935,-0.0131,0.3019,0.2198,-0.0821
-re-ranking added,msmarco-dev,search_r1,Qwen-3B,BM25_k3,BM25_k100_electra_k3,3976,3996,0.2519,0.2055,-0.0464,0.4816,0.3953,-0.0863,0.2681,0.1318,-0.1363
-re-ranking added,msmarco-dev,search_r1,Qwen-7B,BM25_k3,BM25_k100_electra_k3,100931,100829,0.2602,0.2012,-0.0590,0.6408,0.5639,-0.0769,0.4785,0.2678,-0.2107
-3 to 5 documents,hotpotqa-test,gpt_oss,gpt-oss-20b,BM25_k100_electra_k3,BM25_k100_electra_k5,6416,6421,0.0334,0.0368,0.0035,0.5011,0.4706,-0.0305,0.2699,0.1785,-0.0913
-3 to 5 documents,hotpotqa-test,search_r1,Qwen-7B,BM25_k100_electra_k3,BM25_k100_electra_k5,7351,7347,0.0642,0.0758,0.0115,0.2956,0.2875,-0.0082,0.0799,0.0392,-0.0407
-3 to 5 documents,hotpotqa-test,gpt_oss,gpt-oss-20b,BM25_k3,BM25_k5,6460,6449,0.0436,0.0403,-0.0033,0.5976,0.5966,-0.0010,0.4106,0.3552,-0.0554
-3 to 5 documents,hotpotqa-test,search_r1,Qwen-7B,BM25_k3,BM25_k5,7350,7355,0.1270,0.1191,-0.0079,0.3841,0.3766,-0.0074,0.2062,0.1618,-0.0444
-3 to 10 documents,hotpotqa-test,gpt_oss,gpt-oss-20b,BM25_k100_electra_k3,BM25_k100_electra_k10,6416,6419,0.0334,0.0317,-0.0017,0.5011,0.4509,-0.0502,0.2699,0.1009,-0.1690
-3 to 10 documents,hotpotqa-test,search_r1,Qwen-7B,BM25_k100_electra_k3,BM25_k100_electra_k10,7351,7351,0.0642,0.0829,0.0187,0.2956,0.2564,-0.0393,0.0799,0.0107,-0.0692
-3 to 10 documents,hotpotqa-test,gpt_oss,gpt-oss-20b,BM25_k3,BM25_k10,6460,6448,0.0436,0.0366,-0.0070,0.5976,0.5665,-0.0311,0.4106,0.2598,-0.1508
-3 to 10 documents,hotpotqa-test,search_r1,Qwen-7B,BM25_k3,BM25_k10,7350,7359,0.1270,0.1222,-0.0048,0.3841,0.3485,-0.0356,0.2062,0.1162,-0.0900
+re-ranking added,hotpotqa-test,gpt_oss,gpt-oss-20b,BM25_k10,BM25_k100_electra_k10,6448,6419,0.036647,0.031653,-0.004994,0.566484,0.450900,-0.115584,0.259791,0.100886,-0.158905
+re-ranking added,hotpotqa-test,search_r1,Qwen-7B,BM25_k10,BM25_k100_electra_k10,7359,7351,0.122155,0.082928,-0.039227,0.348468,0.256387,-0.092080,0.116244,0.010706,-0.105538
+re-ranking added,hotpotqa-test,Autorefine,Qwen-3B,BM25_k3,BM25_k100_electra_k3,4624,4635,0.114930,0.119819,0.004889,0.236342,0.228311,-0.008031,0.079693,0.049658,-0.030035
+re-ranking added,hotpotqa-test,gpt_oss,gpt-oss-20b,BM25_k3,BM25_k100_electra_k3,6460,6416,0.043633,0.033351,-0.010282,0.597595,0.501099,-0.096496,0.410596,0.269851,-0.140745
+re-ranking added,hotpotqa-test,search_r1,Qwen-14B,BM25_k3,BM25_k100_electra_k3,976,6895,0.121320,0.103473,-0.017847,0.420173,0.304680,-0.115492,0.253936,0.100062,-0.153874
+re-ranking added,hotpotqa-test,search_r1,Qwen-3B,BM25_k3,BM25_k100_electra_k3,221,228,0.317460,0.132353,-0.185107,0.209302,0.225989,0.016686,0.023256,0.050847,0.027592
+re-ranking added,hotpotqa-test,search_r1,Qwen-7B,BM25_k3,BM25_k100_electra_k3,7350,7351,0.126971,0.064245,-0.062726,0.384064,0.295640,-0.088424,0.206222,0.079857,-0.126365
+re-ranking added,hotpotqa-test,gpt_oss,gpt-oss-20b,BM25_k5,BM25_k100_electra_k5,6449,6421,0.040315,0.036813,-0.003503,0.596604,0.470565,-0.126039,0.355186,0.178502,-0.176683
+re-ranking added,hotpotqa-test,search_r1,Qwen-7B,BM25_k5,BM25_k100_electra_k5,7355,7347,0.119072,0.075791,-0.043281,0.376617,0.287479,-0.089138,0.161828,0.039170,-0.122658
+re-ranking added,msmarco-dev,Autorefine,Qwen-3B,BM25_k3,BM25_k100_electra_k3,49364,49548,0.185339,0.198159,0.012820,0.506590,0.493472,-0.013118,0.301866,0.219784,-0.082082
+re-ranking added,msmarco-dev,search_r1,Qwen-3B,BM25_k3,BM25_k100_electra_k3,3976,3996,0.251871,0.205506,-0.046365,0.481568,0.395296,-0.086272,0.268134,0.131807,-0.136327
+re-ranking added,msmarco-dev,search_r1,Qwen-7B,BM25_k3,BM25_k100_electra_k3,100931,100829,0.260231,0.201204,-0.059027,0.640787,0.563924,-0.076863,0.478478,0.267766,-0.210712
+3 to 5 documents,hotpotqa-test,gpt_oss,gpt-oss-20b,BM25_k100_electra_k3,BM25_k100_electra_k5,6416,6421,0.033351,0.036813,0.003462,0.501099,0.470565,-0.030535,0.269851,0.178502,-0.091349
+3 to 5 documents,hotpotqa-test,search_r1,Qwen-7B,BM25_k100_electra_k3,BM25_k100_electra_k5,7351,7347,0.064245,0.075791,0.011546,0.295640,0.287479,-0.008161,0.079857,0.039170,-0.040687
+3 to 5 documents,hotpotqa-test,gpt_oss,gpt-oss-20b,BM25_k3,BM25_k5,6460,6449,0.043633,0.040315,-0.003318,0.597595,0.596604,-0.000991,0.410596,0.355186,-0.055411
+3 to 5 documents,hotpotqa-test,search_r1,Qwen-7B,BM25_k3,BM25_k5,7350,7355,0.126971,0.119072,-0.007898,0.384064,0.376617,-0.007447,0.206222,0.161828,-0.044393
+3 to 10 documents,hotpotqa-test,gpt_oss,gpt-oss-20b,BM25_k100_electra_k3,BM25_k100_electra_k10,6416,6419,0.033351,0.031653,-0.001697,0.501099,0.450900,-0.050199,0.269851,0.100886,-0.168966
+3 to 10 documents,hotpotqa-test,search_r1,Qwen-7B,BM25_k100_electra_k3,BM25_k100_electra_k10,7351,7351,0.064245,0.082928,0.018683,0.295640,0.256387,-0.039253,0.079857,0.010706,-0.069151
+3 to 10 documents,hotpotqa-test,gpt_oss,gpt-oss-20b,BM25_k3,BM25_k10,6460,6448,0.043633,0.036647,-0.006986,0.597595,0.566484,-0.031111,0.410596,0.259791,-0.150806
+3 to 10 documents,hotpotqa-test,search_r1,Qwen-7B,BM25_k3,BM25_k10,7350,7359,0.126971,0.122155,-0.004816,0.384064,0.348468,-0.035597,0.206222,0.116244,-0.089978
