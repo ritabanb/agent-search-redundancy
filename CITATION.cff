@@ -26,3 +26,19 @@ references:
     issue: 10
     start: "e0360157"
     doi: "10.1371/journal.pone.0360157"
+  - type: generic
+    title: "A Picture of Agentic Search"
+    authors:
+      - family-names: Pezzuti
+        given-names: Francesca
+      - family-names: Frieder
+        given-names: Ophir
+      - family-names: Silvestri
+        given-names: Fabrizio
+      - family-names: MacAvaney
+        given-names: Sean
+      - family-names: Tonellotto
+        given-names: Nicola
+    year: 2026
+    url: "https://arxiv.org/abs/2602.17518"
+    notes: "arXiv preprint of the article above"
