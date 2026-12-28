@@ -32,10 +32,10 @@ With Python 3.14, run `pip install -r requirements.txt`, then `./run.sh`. No ASQ
 - ASQ has no timestamps, so the interleaving of sessions in the cache test is simulated.
 - The lowest Search-R1 share of documents already seen rests on 63 searches.
 - Document figures leave out 586 gpt-oss sessions whose files could not be matched.
-- Word similarity ignores punctuation. Splitting on spaces raises the 6.0 to 10.1% for gpt-oss to 14.4 to 27.8%.
+- Word similarity ignores punctuation. Splitting on spaces instead gives gpt-oss 14.4 to 27.8%.
 
 ## Related work and credits
 
 The data belongs to the ASQ authors: F. Pezzuti, O. Frieder, F. Silvestri, S. MacAvaney and N. Tonellotto, [How AI agents search](https://doi.org/10.1371/journal.pone.0360157), PLOS ONE 2026 ([preprint](https://arxiv.org/abs/2602.17518), [dataset](https://huggingface.co/datasets/AgenticSearchQueryset/ASQ), [code](https://github.com/fpezzuti/ASQ)). Their paper already describes how agents repeat queries. ASQ is MIT licensed, and its source datasets may have their own licences.
 
-Hua and Xiao ([2609.22486](https://arxiv.org/abs/2609.22486)) measured how often Search-R1 gets passages back again within a task. Zhang et al. ([2603.12396](https://arxiv.org/abs/2603.12396)) tested replacing them with the next-ranked ones, which slightly raised both accuracy and search counts.
+Hua and Xiao ([2609.22486](https://arxiv.org/abs/2609.22486)) measured how often Search-R1 gets passages back again within a task. Zhang et al. ([2603.12396](https://arxiv.org/abs/2603.12396)) tested replacing them with the next-ranked ones, which slightly raised accuracy and search counts.
