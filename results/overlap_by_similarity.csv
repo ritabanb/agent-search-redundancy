@@ -1,0 +1,57 @@
+query_set,retriever,family,model,word_rule,documents_already_seen,below 0.25,0.25 to 0.5,0.5 to 0.75,0.75 or above,share_at_0.5_or_above
+hotpotqa-test,BM25_k10,gpt_oss,gpt-oss-20b,ignore punctuation,120954,0.011252,0.079352,0.340642,0.568753,0.909395
+hotpotqa-test,BM25_k10,gpt_oss,gpt-oss-20b,split on spaces,120954,0.064653,0.232824,0.441656,0.260868,0.702523
+hotpotqa-test,BM25_k10,search_r1,Qwen-7B,ignore punctuation,36932,0.090734,0.245749,0.373226,0.290290,0.663517
+hotpotqa-test,BM25_k10,search_r1,Qwen-7B,split on spaces,36932,0.101511,0.255632,0.374310,0.268548,0.642857
+hotpotqa-test,BM25_k100_electra_k10,gpt_oss,gpt-oss-20b,ignore punctuation,57382,0.017113,0.095675,0.347443,0.539769,0.887212
+hotpotqa-test,BM25_k100_electra_k10,gpt_oss,gpt-oss-20b,split on spaces,57382,0.064742,0.244641,0.421317,0.269300,0.690617
+hotpotqa-test,BM25_k100_electra_k10,search_r1,Qwen-7B,ignore punctuation,24646,0.130163,0.282642,0.339365,0.247829,0.587195
+hotpotqa-test,BM25_k100_electra_k10,search_r1,Qwen-7B,split on spaces,24646,0.142011,0.285766,0.339690,0.232533,0.572223
+hotpotqa-test,BM25_k100_electra_k3,Autorefine,Qwen-3B,ignore punctuation,1600,0.296875,0.259375,0.299375,0.144375,0.443750
+hotpotqa-test,BM25_k100_electra_k3,Autorefine,Qwen-3B,split on spaces,1600,0.306250,0.258125,0.302500,0.133125,0.435625
+hotpotqa-test,BM25_k100_electra_k3,gpt_oss,gpt-oss-20b,ignore punctuation,21428,0.020954,0.099869,0.349589,0.529587,0.879177
+hotpotqa-test,BM25_k100_electra_k3,gpt_oss,gpt-oss-20b,split on spaces,21428,0.072849,0.242160,0.421598,0.263394,0.684992
+hotpotqa-test,BM25_k100_electra_k3,search_r1,Qwen-14B,ignore punctuation,10240,0.168652,0.218457,0.322070,0.290820,0.612891
+hotpotqa-test,BM25_k100_electra_k3,search_r1,Qwen-14B,split on spaces,10240,0.175684,0.225781,0.322949,0.275586,0.598535
+hotpotqa-test,BM25_k100_electra_k3,search_r1,Qwen-3B,ignore punctuation,40,0.075000,0.400000,0.300000,0.225000,0.525000
+hotpotqa-test,BM25_k100_electra_k3,search_r1,Qwen-3B,split on spaces,40,0.125000,0.400000,0.300000,0.175000,0.475000
+hotpotqa-test,BM25_k100_electra_k3,search_r1,Qwen-7B,ignore punctuation,9182,0.156937,0.272054,0.333696,0.237312,0.571008
+hotpotqa-test,BM25_k100_electra_k3,search_r1,Qwen-7B,split on spaces,9182,0.166957,0.278915,0.338271,0.215857,0.554128
+hotpotqa-test,BM25_k100_electra_k5,gpt_oss,gpt-oss-20b,ignore punctuation,30446,0.019576,0.093017,0.364711,0.522696,0.887407
+hotpotqa-test,BM25_k100_electra_k5,gpt_oss,gpt-oss-20b,split on spaces,30446,0.063292,0.236419,0.445214,0.255075,0.700289
+hotpotqa-test,BM25_k100_electra_k5,search_r1,Qwen-7B,ignore punctuation,14894,0.136162,0.278837,0.344300,0.240701,0.585001
+hotpotqa-test,BM25_k100_electra_k5,search_r1,Qwen-7B,split on spaces,14894,0.147509,0.284477,0.342957,0.225057,0.568014
+hotpotqa-test,BM25_k3,Autorefine,Qwen-3B,ignore punctuation,1752,0.247146,0.305365,0.246005,0.201484,0.447489
+hotpotqa-test,BM25_k3,Autorefine,Qwen-3B,split on spaces,1752,0.261986,0.310502,0.243721,0.183790,0.427511
+hotpotqa-test,BM25_k3,gpt_oss,gpt-oss-20b,ignore punctuation,43683,0.011950,0.079802,0.340750,0.567498,0.908248
+hotpotqa-test,BM25_k3,gpt_oss,gpt-oss-20b,split on spaces,43683,0.064373,0.230570,0.438683,0.266374,0.705057
+hotpotqa-test,BM25_k3,search_r1,Qwen-14B,ignore punctuation,3116,0.069320,0.185173,0.382863,0.362644,0.745507
+hotpotqa-test,BM25_k3,search_r1,Qwen-14B,split on spaces,3116,0.073492,0.200899,0.391849,0.333761,0.725610
+hotpotqa-test,BM25_k3,search_r1,Qwen-3B,ignore punctuation,27,0.185185,0.481481,0.259259,0.074074,0.333333
+hotpotqa-test,BM25_k3,search_r1,Qwen-3B,split on spaces,27,0.222222,0.370370,0.407407,0.000000,0.407407
+hotpotqa-test,BM25_k3,search_r1,Qwen-7B,ignore punctuation,14475,0.089257,0.225009,0.380242,0.305492,0.685734
+hotpotqa-test,BM25_k3,search_r1,Qwen-7B,split on spaces,14475,0.099689,0.236684,0.381416,0.282211,0.663627
+hotpotqa-test,BM25_k5,gpt_oss,gpt-oss-20b,ignore punctuation,77160,0.009681,0.075609,0.330054,0.584655,0.914710
+hotpotqa-test,BM25_k5,gpt_oss,gpt-oss-20b,split on spaces,77160,0.057880,0.224741,0.446255,0.271125,0.717379
+hotpotqa-test,BM25_k5,search_r1,Qwen-7B,ignore punctuation,22237,0.090795,0.232091,0.381751,0.295364,0.677115
+hotpotqa-test,BM25_k5,search_r1,Qwen-7B,split on spaces,22237,0.100868,0.239331,0.387417,0.272384,0.659801
+msmarco-dev,BM25_k100_electra_k3,Autorefine,Qwen-3B,ignore punctuation,8769,0.079599,0.224427,0.359334,0.336640,0.695974
+msmarco-dev,BM25_k100_electra_k3,Autorefine,Qwen-3B,split on spaces,8769,0.089520,0.234234,0.353176,0.323070,0.676246
+msmarco-dev,BM25_k100_electra_k3,search_r1,Qwen-3B,ignore punctuation,1916,0.085073,0.212422,0.396138,0.306367,0.702505
+msmarco-dev,BM25_k100_electra_k3,search_r1,Qwen-3B,split on spaces,1916,0.101253,0.227035,0.377349,0.294363,0.671712
+msmarco-dev,BM25_k100_electra_k3,search_r1,Qwen-7B,ignore punctuation,123663,0.051309,0.194504,0.412557,0.341630,0.754187
+msmarco-dev,BM25_k100_electra_k3,search_r1,Qwen-7B,split on spaces,123663,0.057867,0.202745,0.415702,0.323686,0.739388
+msmarco-dev,BM25_k3,Autorefine,Qwen-3B,ignore punctuation,10993,0.045393,0.190030,0.376239,0.388338,0.764577
+msmarco-dev,BM25_k3,Autorefine,Qwen-3B,split on spaces,10993,0.052761,0.199673,0.374875,0.372692,0.747567
+msmarco-dev,BM25_k3,search_r1,Qwen-14B,ignore punctuation,2774,0.043619,0.208363,0.365898,0.382120,0.748017
+msmarco-dev,BM25_k3,search_r1,Qwen-14B,split on spaces,2774,0.047585,0.218457,0.366258,0.367700,0.733958
+msmarco-dev,BM25_k3,search_r1,Qwen-3B,ignore punctuation,2887,0.047800,0.181157,0.413578,0.357464,0.771043
+msmarco-dev,BM25_k3,search_r1,Qwen-3B,split on spaces,2887,0.064080,0.208867,0.392103,0.334950,0.727052
+msmarco-dev,BM25_k3,search_r1,Qwen-7B,ignore punctuation,204827,0.030494,0.169353,0.417655,0.382498,0.800153
+msmarco-dev,BM25_k3,search_r1,Qwen-7B,split on spaces,204827,0.035430,0.178819,0.422190,0.363560,0.785751
+researchy_all,BM25_k3,Autorefine,Qwen-3B,ignore punctuation,1485,0.062626,0.222896,0.401347,0.313131,0.714478
+researchy_all,BM25_k3,Autorefine,Qwen-3B,split on spaces,1485,0.072054,0.236364,0.404714,0.286869,0.691582
+researchy_all,BM25_k3,search_r1,Qwen-3B,ignore punctuation,1847,0.016243,0.050352,0.723877,0.209529,0.933406
+researchy_all,BM25_k3,search_r1,Qwen-3B,split on spaces,1847,0.020032,0.058473,0.720087,0.201408,0.921494
+researchy_all,BM25_k3,search_r1,Qwen-7B,ignore punctuation,177876,0.021970,0.150318,0.388748,0.438963,0.827711
+researchy_all,BM25_k3,search_r1,Qwen-7B,split on spaces,177876,0.024708,0.157846,0.395264,0.422182,0.817446

@@ -49,9 +49,12 @@ def later_searches(session, words=plain_words):
     return out
 
 
-def session_counts(session):
-    """Counts that metrics 1 to 3 are ratios of, so that whole sessions can be resampled."""
-    later = later_searches(session)
+def session_counts(session, last_step=None):
+    """Counts that metrics 1 to 3 are ratios of, so that whole sessions can be resampled.
+
+    last_step=2 keeps only the second search, which compares agents at the same point in a session.
+    """
+    later = [s for s in later_searches(session) if last_step is None or s.step <= last_step]
     fresh = [s for s in later if not s.repeat and s.returned is not None]
     returned = sum(s.returned for s in fresh)
     return (len(later), len(later) - sum(not s.repeat for s in later),
@@ -97,9 +100,11 @@ def rates_by_similarity(searches):
     for name, low, high in SIMILARITY_GROUPS:
         group = [s for s in searches if low <= s.similarity < high]
         returned = sum(s.returned for s in group)
+        seen = returned - sum(s.new for s in group)
         rows.append({
             "similarity": name, "searches": len(group), "share_of_searches": len(group) / len(searches),
-            "seen_document_rate": 1 - sum(s.new for s in group) / returned if returned else float("nan"),
+            "documents_already_seen": seen,
+            "seen_document_rate": seen / returned if returned else float("nan"),
             "zero_new_document_rate": sum(s.new == 0 for s in group) / len(group) if group else float("nan"),
         })
     return rows

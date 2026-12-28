@@ -19,6 +19,7 @@ CACHE_ENTRIES = 1_000
 ACTIVE_SESSIONS = 100
 MIN_SEARCHES_IN_GROUP = 100  # smaller similarity groups are left out of the family ranges
 WORD_RULES = {"ignore punctuation": plain_words, "split on spaces": spaced_words}
+LABEL = ("query_set", "retriever", "family", "model")
 RATES = ["repeated_query_rate", "seen_document_rate", "zero_new_document_rate"]
 
 
@@ -89,11 +90,41 @@ def compare_retrievers(rows):
     return sorted(out, key=lambda r: r["change"], reverse=True)
 
 
+def overlap_shares(rows):
+    """Of all already-seen documents in a collection, the share returned in each similarity group."""
+    out = []
+    for group, members in groupby(rows, lambda r: [r[k] for k in (*LABEL, "word_rule")]):
+        seen = {r["similarity"]: r["documents_already_seen"] for r in members}
+        total = sum(seen.values())
+        shares = {name: n / total for name, n in seen.items()}
+        out.append({**dict(zip((*LABEL, "word_rule"), group)), "documents_already_seen": total, **shares,
+                    "share_at_0.5_or_above": shares["0.5 to 0.75"] + shares["0.75 or above"]})
+    return out
+
+
+def compare_shared_questions(before, after):
+    """Compare two collections on the questions where both have a session with at least one search.
+
+    before, after: [(question id, session_counts), ...]
+    """
+    shared = {q for q, _ in before} & {q for q, _ in after}
+    row = {"shared_questions": len(shared)}
+    for side, sessions in (("from", before), ("to", after)):
+        kept = [counts for q, counts in sessions if q in shared]
+        later, _, documents, seen, queries, nothing_new = map(sum, zip(*kept))
+        row |= {f"follow_up_searches_{side}": later, f"follow_ups_per_session_{side}": later / len(kept),
+                f"seen_document_rate_{side}": seen / documents, f"zero_new_document_rate_{side}": nothing_new / queries}
+    for m in RATES[1:]:
+        row[f"{m}_change"] = row[f"{m}_to"] - row[f"{m}_from"]
+    return row
+
+
 def main():
-    checks, main_rows, steps, similarity, caches = [], [], [], [], []
+    checks, main_rows, second, steps, similarity, caches = [], [], [], [], [], []
+    by_question = {}
     for number, folder in enumerate(sorted(p.parent for p in TRACES.glob("*/*/*/*/iter_queries.tsv"))):
         name = describe(folder)
-        label = {k: name[k] for k in ("query_set", "retriever", "family", "model")}
+        label = {k: name[k] for k in LABEL}
         sessions, found = load_collection(folder)
         checks.append({**label, **found})
 
@@ -101,7 +132,15 @@ def main():
         row = {**name, "sessions": len(sessions), "later_searches": sum(c[0] for c in counts), **documents_per_search(sessions)}
         for metric, (rate, low, high) in rates_with_intervals(counts, [BOOTSTRAP_SEED, number]).items():
             row |= {metric: rate, f"{metric}_low": low, f"{metric}_high": high}
+        by_question[tuple(label.values())] = [(s.qid, c) for s, c in zip(sessions, counts)]
         main_rows.append({**row, "documents_counted": sum(c[2] for c in counts), "documents_already_seen": sum(c[3] for c in counts)})
+
+        counts = [session_counts(s, last_step=2) for s in sessions]
+        rates = rates_with_intervals(counts, [BOOTSTRAP_SEED, number])
+        row = {**label, "second_searches": sum(c[0] for c in counts), "new_queries_counted": sum(c[4] for c in counts)}
+        for metric in RATES[1:]:
+            row |= dict(zip((metric, f"{metric}_low", f"{metric}_high"), rates[metric]))
+        second.append(row)
 
         steps += [{**label, "documents_requested": name["documents_requested"], **r} for r in new_documents_by_step(sessions)]
         for rule, words in WORD_RULES.items():
@@ -114,10 +153,18 @@ def main():
         {"measure": k, "value": sum(c[k] for c in checks)} for k, v in checks[0].items() if isinstance(v, int)
     ] + [{"measure": "collections_numbered_differently", "value": sum(c["documents_matched_by"] == "order" for c in checks)}])
     write("by_collection.csv", main_rows)
+    write("second_search.csv", second)
+    write("second_search_by_family.csv", family_ranges(second, RATES[1:]))
     write("new_documents_by_step.csv", steps)
     write("by_similarity.csv", similarity)
+    write("overlap_by_similarity.csv", overlap_shares(similarity))
     write("cache_comparison.csv", caches)
-    write("retriever_comparison.csv", compare_retrievers(main_rows))
+    comparisons = compare_retrievers(main_rows)
+    write("retriever_comparison.csv", comparisons)
+    write("shared_questions.csv", [
+        {**{k: r[k] for k in ("query_set", "family", "model", "from", "to")},
+         **compare_shared_questions(*(by_question[r["query_set"], r[side], r["family"], r["model"]] for side in ("from", "to")))}
+        for r in comparisons if r["change"] == "re-ranking added"])
     write("by_family.csv", family_ranges(main_rows, RATES) + family_ranges(caches, ["shared_cache_hit_rate", "per_session_cache_hit_rate"]))
     write("by_family_and_similarity.csv", family_ranges(
         [r for r in similarity if r["searches"] >= MIN_SEARCHES_IN_GROUP], RATES[1:],

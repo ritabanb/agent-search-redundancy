@@ -109,3 +109,21 @@ def test_similarity_groups_put_boundaries_in_the_upper_group():
         ("0.5 to 0.75", 1, 0.5, 0),
         ("0.75 or above", 1, 0, 0),
     ]
+
+
+def test_second_search_only_ignores_later_searches_and_repeats():
+    # In WORKED the second search returns b (seen) and c (new). Searches 3 and 4 must not count.
+    repeat_second = Session("p", ["x", "x", "y"], [("1",), ("1",), ("1",)])
+    everything_seen = Session("r", ["x", "y"], [("1", "2"), ("2", "1")])
+    single = Session("s", ["x"], [("1",)])
+    counts = [session_counts(s, last_step=2) for s in (WORKED, repeat_second, everything_seen, single)]
+    rates = rates_with_intervals(counts, seed=0)
+    assert rates["seen_document_rate"][0] == pytest.approx(3 / 4)
+    assert rates["zero_new_document_rate"][0] == pytest.approx(1 / 2)
+    assert rates["repeated_query_rate"][0] == pytest.approx(1 / 3)
+
+
+def test_similarity_groups_count_documents_already_seen():
+    rows = rates_by_similarity(later_searches(WORKED))  # search 2: similarity 2/3, sees b; search 4: similarity 0, sees a
+    assert {r["similarity"]: r["documents_already_seen"] for r in rows} == {
+        "below 0.25": 1, "0.25 to 0.5": 0, "0.5 to 0.75": 1, "0.75 or above": 0}
