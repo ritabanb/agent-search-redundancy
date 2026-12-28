@@ -81,14 +81,16 @@ def load_collection(folder):
             docs = None
         sessions.append(Session(qid, [text for _, text in rows], docs))
 
+    traces = Counter(qid for qid, _ in read_tsv(folder / "answers.tsv"))
     checked, different = compare_repeats(sessions)
     return sessions, {
-        "traces": sum(1 for _ in read_tsv(folder / "answers.tsv")),
+        "traces": sum(traces.values()),
         "queries_in_file": sum(len(rows) for _, rows in query_runs),
         "empty_queries": empty,
         "empty_queries_with_documents": empty_with_docs,
         "sessions": len(sessions),
-        "questions_run_twice": sum(n > 1 for n in runs_per_question.values()),
+        "questions_with_two_traces": sum(n > 1 for n in traces.values()),
+        "questions_searched_in_two_runs": sum(n > 1 for n in runs_per_question.values()),
         "documents_matched_by": "iteration" if same_numbering else "order",
         "sessions_without_matched_documents": sum(s.docs is None for s in sessions),
         "repeats_checked": checked,

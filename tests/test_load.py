@@ -27,14 +27,14 @@ def test_question_run_twice_gives_two_sessions(collection):
     sessions, checks = load_collection(folder)
     assert [s.queries for s in sessions] == [["a"], ["b"], ["a", "c"]]
     assert [s.docs for s in sessions] == [[("1",)], [("2",)], [("3",), ("4",)]]
-    assert checks["questions_run_twice"] == 1
+    assert checks["questions_searched_in_two_runs"] == 1
 
 
 def test_question_run_twice_in_a_row_gives_two_sessions(collection):
     folder = collection([("q1", 0, "a"), ("q1", 0, "a")], [("q1", 0, 1, 1), ("q1", 0, 1, 1)])
     sessions, checks = load_collection(folder)
     assert [s.docs for s in sessions] == [[("1",)], [("1",)]]
-    assert checks["questions_run_twice"] == 1
+    assert checks["questions_searched_in_two_runs"] == 1
 
 
 def test_empty_queries_are_removed_and_counted(collection):
@@ -74,3 +74,13 @@ def test_repeated_queries_with_different_documents_are_reported(collection):
     _, checks = load_collection(folder)
     assert checks["repeats_checked"] == 2
     assert checks["repeats_with_different_documents"] == 1
+
+
+def test_question_with_two_traces_but_one_search_run_is_one_session(collection):
+    folder = collection([("q1", 0, "a")], [("q1", 0, 1, 1)])
+    (folder / "answers.tsv").write_text("qid\tanswer\nq1\tx\nq1\ty\nq2\tz\n")
+    sessions, checks = load_collection(folder)
+    assert len(sessions) == 1
+    assert checks["traces"] == 3
+    assert checks["questions_with_two_traces"] == 1
+    assert checks["questions_searched_in_two_runs"] == 0
