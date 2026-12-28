@@ -7,7 +7,7 @@ AI agents often search several times to answer one question. How much of what th
 Only searches after a session's first count. Ranges run across collections (one query set, retriever, agent and model).
 
 - New queries often bring back old documents. With exact repeats removed, 45.1 to 59.8% of documents returned to gpt-oss had already appeared in the session, although it repeats queries least.
-- Much of the overlap comes from rewording. It rose with similarity to an earlier query in all 26 collections with enough data. For queries with word similarity below 0.25, it was 6.0 to 10.1% (gpt-oss), 4.5 to 29.0% (Search-R1) and 9.1 to 24.1% (AutoRefine).
+- Much of the overlap goes with rewording. It rose with similarity to an earlier query in all 26 collections with enough data. For queries with word similarity below 0.25, it was 6.0 to 10.1% (gpt-oss), 4.5 to 29.0% (Search-R1) and 9.1 to 24.1% (AutoRefine).
 - [Later searches find less](figures/new_documents_by_step.png). When 3 documents were returned, the second search brought 0.9 to 2.5 new ones on average. Later steps contain only longer sessions.
 - Re-ranking went with less overlap in 11 of 12 matched comparisons.
 - Separate caches for each session did about as well as one shared 1,000-entry cache, within 1.7 points in every collection.
