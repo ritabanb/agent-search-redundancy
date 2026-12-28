@@ -1,9 +1,10 @@
 #!/bin/sh
-# Download ASQ, run the tests, and rebuild everything in results/ and figures/.
+# Download ASQ, rebuild everything in results/ and figures/, then run the tests.
+# The tests come last because one of them compares the README with results/.
 set -e
 cd "$(dirname "$0")"
 python scripts/download.py
-python -m pytest -q
 python src/analyse.py
 python src/independent_check.py
 python src/figures.py
+python -m pytest -q
