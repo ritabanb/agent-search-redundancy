@@ -1,0 +1,3 @@
+collection,method,documents_counted,documents_already_seen,seen_document_rate
+msmarco-dev/BM25_k3/search_r1/Qwen-7B,main analysis,319649,204827,0.6408
+msmarco-dev/BM25_k3/search_r1/Qwen-7B,SQL,319649,204827,0.6408

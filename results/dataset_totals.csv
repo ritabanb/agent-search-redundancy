@@ -1,0 +1,13 @@
+measure,value
+collections,28
+traces,1023356
+queries_in_file,1227321
+empty_queries,913
+empty_queries_with_documents,0
+sessions,547265
+questions_with_two_traces,1158
+questions_searched_in_two_runs,269
+sessions_without_matched_documents,586
+repeats_checked,151745
+repeats_with_different_documents,0
+collections_numbered_differently,3

@@ -1,0 +1,16 @@
+family,metric,collections,lowest,highest
+gpt_oss,repeated_query_rate,6,0.0317,0.0436
+gpt_oss,seen_document_rate,6,0.4509,0.5976
+gpt_oss,zero_new_document_rate,6,0.1009,0.4106
+search_r1,repeated_query_rate,17,0.0642,0.4187
+search_r1,seen_document_rate,17,0.2093,0.6408
+search_r1,zero_new_document_rate,17,0.0107,0.4785
+Autorefine,repeated_query_rate,5,0.1149,0.2116
+Autorefine,seen_document_rate,5,0.2283,0.5066
+Autorefine,zero_new_document_rate,5,0.0497,0.3019
+gpt_oss,shared_cache_hit_rate,6,0.0157,0.0330
+gpt_oss,per_session_cache_hit_rate,6,0.0213,0.0360
+search_r1,shared_cache_hit_rate,17,0.0304,0.2589
+search_r1,per_session_cache_hit_rate,17,0.0304,0.2585
+Autorefine,shared_cache_hit_rate,5,0.0162,0.0443
+Autorefine,per_session_cache_hit_rate,5,0.0116,0.0436
