@@ -6,7 +6,8 @@ from pathlib import Path
 
 from cache import interleave, per_session_hit_rate, shared_hit_rate
 from load import load_collection
-from metrics import later_searches, new_documents_by_step, rates_by_similarity, rates_with_intervals, session_counts
+from metrics import (later_searches, new_documents_by_step, plain_words, rates_by_similarity, rates_with_intervals, session_counts,
+                     spaced_words)
 
 ROOT = Path(__file__).resolve().parents[1]
 TRACES = ROOT / "data" / "asq" / "traces"
@@ -17,6 +18,7 @@ CACHE_SEEDS = range(10)
 CACHE_ENTRIES = 1_000
 ACTIVE_SESSIONS = 100
 MIN_SEARCHES_IN_GROUP = 100  # smaller similarity groups are left out of the family ranges
+WORD_RULES = {"ignore punctuation": plain_words, "split on spaces": spaced_words}
 RATES = ["repeated_query_rate", "seen_document_rate", "zero_new_document_rate"]
 
 
@@ -102,7 +104,9 @@ def main():
         main_rows.append({**row, "documents_counted": sum(c[2] for c in counts), "documents_already_seen": sum(c[3] for c in counts)})
 
         steps += [{**label, "documents_requested": name["documents_requested"], **r} for r in new_documents_by_step(sessions)]
-        similarity += [{**label, **r} for r in rates_by_similarity([x for s in sessions for x in later_searches(s)])]
+        for rule, words in WORD_RULES.items():
+            searches = [x for s in sessions for x in later_searches(s, words)]
+            similarity += [{**label, "word_rule": rule, **r} for r in rates_by_similarity(searches)]
         caches.append({**label, **cache_rates(sessions)})
 
     write("data_checks.csv", checks)
@@ -116,7 +120,8 @@ def main():
     write("retriever_comparison.csv", compare_retrievers(main_rows))
     write("by_family.csv", family_ranges(main_rows, RATES) + family_ranges(caches, ["shared_cache_hit_rate", "per_session_cache_hit_rate"]))
     write("by_family_and_similarity.csv", family_ranges(
-        [r for r in similarity if r["searches"] >= MIN_SEARCHES_IN_GROUP], RATES[1:], extra=("similarity",)))
+        [r for r in similarity if r["searches"] >= MIN_SEARCHES_IN_GROUP], RATES[1:],
+        extra=("word_rule", "similarity")))
 
 
 if __name__ == "__main__":

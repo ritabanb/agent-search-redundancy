@@ -1,5 +1,6 @@
 """Metrics 1 to 5. Only searches after a session's first are counted."""
 
+import re
 from collections import defaultdict
 from dataclasses import dataclass
 
@@ -18,13 +19,23 @@ class Search:
     new: int | None  # documents not returned earlier in the session
 
 
-def word_similarity(a, b):
+def plain_words(query):
+    """Words with punctuation ignored, so that adding quotes or a question mark is not a change."""
+    return set(re.findall(r"\w+", query))
+
+
+def spaced_words(query):
+    """Words split on spaces only. Reported as a check on the choice above."""
+    return set(query.split())
+
+
+def word_similarity(a, b, words=plain_words):
     """Jaccard similarity: words in both queries over words in either."""
-    a, b = set(a.split()), set(b.split())
-    return len(a & b) / len(a | b)
+    a, b = words(a), words(b)
+    return len(a & b) / len(a | b) if a | b else 0.0
 
 
-def later_searches(session):
+def later_searches(session, words=plain_words):
     out, seen = [], set(session.docs[0]) if session.docs else None
     for i in range(1, len(session.queries)):
         query, earlier = session.queries[i], set(session.queries[:i])
@@ -34,7 +45,7 @@ def later_searches(session):
             docs = set(session.docs[i])
             returned, new = len(docs), len(docs - seen)
             seen |= docs
-        out.append(Search(i + 1, repeat, None if repeat else max(word_similarity(query, e) for e in earlier), returned, new))
+        out.append(Search(i + 1, repeat, None if repeat else max(word_similarity(query, e, words) for e in earlier), returned, new))
     return out
 
 
@@ -82,11 +93,12 @@ def new_documents_by_step(sessions, min_sessions=500):
 def rates_by_similarity(searches):
     """Metrics 2 and 3 for non-repeat queries, split by similarity to the closest earlier query."""
     rows = []
+    searches = [s for s in searches if not s.repeat and s.returned is not None]
     for name, low, high in SIMILARITY_GROUPS:
-        group = [s for s in searches if not s.repeat and s.returned is not None and low <= s.similarity < high]
+        group = [s for s in searches if low <= s.similarity < high]
         returned = sum(s.returned for s in group)
         rows.append({
-            "similarity": name, "searches": len(group),
+            "similarity": name, "searches": len(group), "share_of_searches": len(group) / len(searches),
             "seen_document_rate": 1 - sum(s.new for s in group) / returned if returned else float("nan"),
             "zero_new_document_rate": sum(s.new == 0 for s in group) / len(group) if group else float("nan"),
         })

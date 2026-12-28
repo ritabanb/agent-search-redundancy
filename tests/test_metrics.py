@@ -2,7 +2,8 @@ import numpy as np
 import pytest
 
 from load import Session
-from metrics import later_searches, new_documents_by_step, rates_by_similarity, rates_with_intervals, session_counts, word_similarity
+from metrics import (later_searches, new_documents_by_step, plain_words, rates_by_similarity, rates_with_intervals, session_counts,
+                     spaced_words, word_similarity)
 
 # Search 2 rewords search 1 and brings back b again plus a new document c.
 # Search 3 repeats search 1 exactly. Search 4 shares no words with the others but still brings back a.
@@ -14,6 +15,19 @@ def test_word_similarity_is_shared_words_over_all_words():
     assert word_similarity("red fox", "red fox jumps") == pytest.approx(2 / 3)
     assert word_similarity("red red fox", "fox red") == 1
     assert word_similarity("red", "blue") == 0
+
+
+def test_punctuation_is_not_a_difference_unless_splitting_on_spaces():
+    assert word_similarity('"red fox"', "red fox?", plain_words) == 1
+    assert word_similarity('"red fox"', "red fox?", spaced_words) == 0
+    assert word_similarity("?", "!", plain_words) == 0  # no words at all
+
+
+def test_later_searches_uses_the_chosen_word_rule():
+    s = Session("q", ["red fox", '"red" fox'], [("a",), ("b",)])
+    assert later_searches(s)[0].similarity == 1
+    assert later_searches(s, spaced_words)[0].similarity == pytest.approx(1 / 3)
+    assert not later_searches(s)[0].repeat  # still not an exact repeat
 
 
 def test_first_search_is_not_counted_and_repeats_are_flagged():
@@ -88,6 +102,7 @@ def test_similarity_groups_put_boundaries_in_the_upper_group():
         pair("p", "p", ("a", "b")),  # exact repeat, left out
     ]
     rows = rates_by_similarity([s for x in sessions for s in later_searches(x)])
+    assert [r["share_of_searches"] for r in rows] == [0.25] * 4
     assert [(r["similarity"], r["searches"], r["seen_document_rate"], r["zero_new_document_rate"]) for r in rows] == [
         ("below 0.25", 1, 0.5, 0),
         ("0.25 to 0.5", 1, 1, 1),
