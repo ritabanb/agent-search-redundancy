@@ -12,6 +12,8 @@ Only searches after a session's first count. Ranges span collections (query set,
 - Re-ranking went with less overlap in 11 of 12 matched comparisons.
 - Separate caches per session matched one shared 1,000-entry cache to within 1.7 points.
 
+![Scatter chart of 28 collections comparing exactly repeated queries with documents already seen, exact repeats removed. gpt-oss repeated only 3.2 to 4.4% of its later queries, yet 45.1 to 59.8% of the documents returned had already been seen. Search-R1 repeated 6.4 to 41.9%, with 20.9 to 64.1% already seen. AutoRefine repeated 11.5 to 21.2%, with 22.8 to 50.7% already seen.](figures/repeats_and_seen_documents.png)
+
 | Agent | Collections | Repeated queries | Documents already seen | Searches with no new document | Shared cache hits | Per-session cache hits |
 |---|---|---|---|---|---|---|
 | gpt-oss | 6 | 3.2 to 4.4% | 45.1 to 59.8% | 10.1 to 41.1% | 1.6 to 3.3% | 2.1 to 3.6% |
