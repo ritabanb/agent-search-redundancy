@@ -6,7 +6,7 @@ AI agents often search several times per question. This covers 547,265 sessions 
 
 Only searches after a session's first count. Ranges span collections (query set, retriever, agent, model).
 
-- New queries often bring back old documents. With exact repeats removed, 45.1 to 59.8% of documents returned to gpt-oss had already appeared in the session. At the second search alone, the already seen share was 12.9 to 24.6% (gpt-oss), 19.0 to 65.6% (Search-R1) and 20.0 to 48.6% (AutoRefine), and 0.3 to 8.9%, 0.3 to 50.1% and 3.4 to 27.8% of searches found no new document.
+- New queries often bring back old documents. With exact repeats removed, 45.1 to 59.8% of documents returned to gpt-oss had already appeared in the session. At the second search on HotpotQA, the only query set all three families cover, the already seen share was 12.9 to 24.6% (gpt-oss), 19.0 to 27.5% (Search-R1) and 20.0 to 20.4% (AutoRefine). On MS MARCO and Researchy it was 27.4 to 65.6% for the other two families.
 - Much of the overlap goes with rewording. It rose with similarity to an earlier query in all 26 collections with enough data. Below 0.25 word similarity it was 6.0 to 10.1% (gpt-oss), 4.5 to 29.0% (Search-R1) and 9.1 to 24.1% (AutoRefine).
 - [Later searches find less](figures/new_documents_by_step.png). When 3 documents were returned, the second search brought 0.9 to 2.5 new ones on average. Later steps contain only longer sessions.
 - Re-ranking went with less overlap in 11 of 12 matched comparisons.
@@ -28,7 +28,7 @@ With Python 3.12 or later, run `pip install -r requirements.txt`, then `./run.sh
 
 - Agent families differ in how many searches they run per session, so their overall rates are not a ranking.
 - In the Search-R1 Qwen-14B re-ranking comparison on HotpotQA, the two sides cover different numbers of sessions (976 and 6,895). The direction holds on their 943 shared questions.
-- Only three agent families are covered. Retrieval was BM25 or BM25 with re-ranking, with few documents returned per search: 3 in 20 collections, 5 or 10 in the other 8.
+- ASQ has only three agent families, BM25 or re-ranked BM25, and 3 to 10 documents per search.
 - Seeing a document again is not always wasteful.
 - ASQ has no timestamps, so the interleaving of sessions in the cache test is simulated.
 - The lowest Search-R1 share of documents already seen rests on 63 searches.
