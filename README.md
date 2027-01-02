@@ -2,6 +2,8 @@
 
 AI agents often search several times per question. This covers 547,265 sessions from the ASQ dataset.
 
+By [Ritaban Bhattacharya](https://ritabanb.github.io/). Read the [article on Medium](https://medium.com/@ritabanb/when-ai-agents-search-again-how-much-is-new-1b71706e9ae7) or the [project page](https://ritabanb.github.io/projects/agent-search-redundancy/).
+
 ## Findings
 
 Only searches after a session's first count. Ranges span collections (query set, retriever, agent, model).
